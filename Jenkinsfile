@@ -2,7 +2,7 @@ pipeline {
 agent any
 environment {
 DOCKER_IMAGE = 'sindhuuu12/ex5'
-DOCKER_CREDENTIALS = 'dockerhub_credentials'
+DOCKER_CREDENTIALS = 'dockerhub_credentialss'
 }
 stages {
 stage('Checkout') {
@@ -26,7 +26,7 @@ stage('Push Docker Image') {
 steps {
 withCredentials([
 usernamePassword(
-credentialsId: 'dockerhub_credentials',
+credentialsId: 'dockerhub_credentialss',
 usernameVariable: 'DOCKER_USER',
 passwordVariable: 'DOCKER_PASS'
 )

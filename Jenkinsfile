@@ -4,6 +4,8 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'sindhuuu12/ex5'
+
+        DOCKER_CMD = 'C:\\Users\\Lenovo\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
@@ -23,7 +25,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %DOCKER_IMAGE%:latest .'
+                bat '"%DOCKER_CMD%" build -t %DOCKER_IMAGE%:latest .'
             }
         }
 
@@ -36,9 +38,9 @@ pipeline {
                         passwordVariable: 'DOCKER_PASS'
                     )
                 ]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push %DOCKER_IMAGE%:latest'
-                    bat 'docker logout'
+                    bat '"%DOCKER_CMD%" login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat '"%DOCKER_CMD%" push %DOCKER_IMAGE%:latest'
+                    bat '"%DOCKER_CMD%" logout'
                 }
             }
         }
@@ -48,6 +50,7 @@ pipeline {
         success {
             echo 'Pipeline executed successfully!'
         }
+
         failure {
             echo 'Pipeline execution failed!'
         }

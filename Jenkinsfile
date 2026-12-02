@@ -1,14 +1,14 @@
 pipeline {
 agent any
 environment {
-DOCKER_IMAGE = 'nehapmca/exp5repo'
+DOCKER_IMAGE = 'sindhuuu12/ex5'
 DOCKER_CREDENTIALS = 'dockerhub_credentials'
 }
 stages {
 stage('Checkout') {
 steps {
 git branch: 'main',
-url: 'https://github.com/nehhaaa58/exp5.3.git'
+url: 'https://github.com/Sindhurani-C/ex5.git'
 }
 }
 stage('Build Application') {

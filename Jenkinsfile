@@ -8,7 +8,7 @@ stages {
 stage('Checkout') { 
 steps { 
 git branch: 'main', 
-url: 'https://github.com/veenashetty12/exp5-2.git' 
+url: 'https://github.com/Sindhurani-C/ex5.git' 
 } 
 } 
 stage('Build Application') { 

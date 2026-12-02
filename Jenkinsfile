@@ -20,7 +20,6 @@ bat 'dir'
 stage('Build Docker Image') {
 steps {
 bat '"C:\\Users\\Lenovo\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t sindhuuu12/ex5:latest .'
-  bat '"C:\\Users\\Lenovo\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push sindhuuu12/ex5:latest'
 }
 }
 stage('Push Docker Image') {
